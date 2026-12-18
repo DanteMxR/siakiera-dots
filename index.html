@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siakiera Solutions — web-приложения, CRM и SaaS</title>
+<meta name="description" content="Full-cycle разработка IT-продуктов на собственной экосистеме: CRM/ERP, SaaS, API, UI/UX и web-приложения.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%238f75ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@500;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#000000;--fg:#ffffff;--muted:#a3a3a3;--muted2:#333333;--line:#2b2b2b;--panel:rgba(10,10,10,.88);--glass:rgba(0,0,0,.6);--v:#8f75ff;--vd:#6c47ff;--g:#3ddc84}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;overflow-x:clip}
+a{color:inherit}a:hover{opacity:.75}
+button,input,textarea{font:inherit}
+.doto{font-family:'Doto',monospace}.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:var(--muted)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
+.label{margin:0;font-size:12px;letter-spacing:.12em;color:var(--muted);width:fit-content}
+.h2{width:fit-content;margin:0;font-weight:900;font-size:clamp(52px,6.4vw,96px);line-height:.9}
+.lead{margin:0;font-size:19px;line-height:1.6;color:var(--muted)}
+.intro{max-width:640px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:28px}
+.pill{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.field{display:block;margin-top:8px;width:100%;min-height:52px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px 'Inter',sans-serif}
+.form{display:flex;flex-direction:column;gap:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:32px}
+.cta{min-height:56px;border:0;border-radius:999px;background:var(--vd);color:#ffffff;font-size:13px;letter-spacing:.1em;cursor:pointer}
+.cmd,.lay{transition:background .25s,color .25s,border-color .25s,transform .3s}.cmd:hover{background:var(--vd);color:#ffffff;border-color:var(--vd)}.lay:hover{border-color:var(--v);transform:translateX(8px)}
+#cv{position:fixed;top:0;left:0;width:100%;height:100%;max-height:1400px;display:block;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1s steps(1) infinite}
+@media (max-width:720px){.hdr{padding:12px 20px !important;gap:10px 16px !important}.nav{flex-wrap:nowrap !important;overflow-x:auto;width:100%;order:3;padding-bottom:4px;white-space:nowrap}.pbar{margin:0 20px 6px !important}.wrap{padding-left:20px;padding-right:20px}.intro{min-height:auto !important;padding-top:42vh;padding-bottom:40px;justify-content:flex-end}.card.pad{padding:22px !important}.wkd{font-size:36px !important;min-width:80px !important}.svn{font-size:64px !important}.sayhi{font-size:clamp(52px,15vw,80px) !important}}
+@supports (animation-timeline: view()){@media (max-height:1500px){
+.warp{view-timeline:--warp block;height:1600px}.man{view-timeline:--man block;height:1400px}.stage{position:sticky;top:90px;height:800px}
+.hz{animation:hz linear both;animation-timeline:--warp;animation-range:contain 0% contain 70%}
+.wd{animation:wd steps(3) both;animation-timeline:--man}
+.px{animation:px steps(10) both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.fly{animation:fly linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+.prog{animation:prog linear both;animation-timeline:scroll()}
+}}
+@keyframes hz{to{transform:scale(2.6);opacity:0;letter-spacing:.3em}}
+@keyframes wd{from{opacity:.16}}
+@keyframes px{from{clip-path:inset(0 100% 0 0)}}
+@keyframes fly{from{opacity:0;transform:perspective(1000px) translateZ(-240px) translateY(60px)}}
+@keyframes prog{from{width:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<main id="top">
+
+<header style="position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)">
+<div class="hdr" style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between">
+<a href="#top" class="doto" style="font-weight:900;font-size:26px;letter-spacing:.06em;text-decoration:none">SIAKIERA<span style="color:var(--v)">●</span></a>
+<nav aria-label="Разделы" class="mono nav" style="display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;text-transform:uppercase;letter-spacing:.08em">
+<a href="#about" style="text-decoration:none">[01] О нас</a><a href="#stack" style="text-decoration:none">[02] Технологии</a><a href="#services" style="text-decoration:none">[03] Услуги</a><a href="#process" style="text-decoration:none">[04] Процессы</a><a href="#jobs" style="text-decoration:none">[05] Вакансии</a><a href="#contacts" style="text-decoration:none">[06] Контакты</a><a href="#top" class="muted" style="text-decoration:none">EN</a>
+</nav>
+<button type="button" id="themeBtn" class="mono" aria-label="Переключить тему" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:12px;letter-spacing:.08em;cursor:pointer">◐ LIGHT</button>
+</div>
+<div class="pbar" aria-hidden="true" style="position:relative;height:6px;margin:0 32px 8px;background-image:radial-gradient(var(--muted2) 1.5px,transparent 2px);background-size:8px 6px">
+<div class="prog" style="position:absolute;inset:0 auto 0 0;width:100%;background-image:radial-gradient(var(--v) 1.6px,transparent 2.1px);background-size:8px 6px"></div>
+</div>
+</header>
+
+<section class="warp" data-scene="warp">
+<div class="stage" style="min-height:800px;display:flex;align-items:center;overflow:clip">
+<div class="hz wrap" style="width:100%">
+<p class="mono" data-clear style="margin:0 0 28px;font-size:13px;color:var(--muted);width:fit-content">$ siakiera --status <span style="color:var(--g)">200 OK</span><span class="blink">_</span></p>
+<h1 class="doto" data-clear style="width:fit-content;margin:0;font-weight:900;font-size:clamp(52px,11vw,168px);line-height:.88">BUILD<br>SYSTEMS<span style="color:var(--v)">.</span></h1>
+<p data-clear style="margin:36px 0 0;max-width:540px;font-size:20px;line-height:1.55">Создаём web-приложения, CRM-системы и SaaS-платформы. Full-cycle разработка IT-продуктов на собственной экосистеме.</p>
+<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:12px">
+<a href="#contacts" class="mono" style="min-height:48px;padding:0 24px;display:inline-flex;align-items:center;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none">Обсудить проект ●</a>
+<a href="#services" class="mono" style="min-height:48px;padding:0 24px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none">Услуги</a>
+</div>
+<p class="mono" data-clear style="margin:64px 0 0;font-size:11px;letter-spacing:.2em;color:var(--muted);width:fit-content">↓ SCROLL · ВОДИТЕ КУРСОРОМ · КЛИКНИТЕ ПО ШАРУ</p>
+</div>
+</div>
+</section>
+
+<section id="about" class="man" data-scene="about">
+<div class="stage" style="min-height:700px;display:flex;align-items:center">
+<div class="wrap" style="width:100%">
+<p class="mono label" data-clear style="margin-bottom:32px">[01] / О НАС</p>
+<p data-clear style="max-width:700px;margin:0;font-size:clamp(28px,3.4vw,48px);line-height:1.18;font-weight:500;letter-spacing:-.02em"><span class="wd" style="animation-range:contain 8.0% contain 13.6%">Мы </span><span class="wd" style="animation-range:contain 12.0% contain 17.6%">— </span><span class="wd" style="animation-range:contain 16.0% contain 21.6%">кросс-функциональная </span><span class="wd" style="animation-range:contain 20.0% contain 25.6%">команда, </span><span class="wd" style="animation-range:contain 24.0% contain 29.6%">базирующаяся </span><span class="wd" style="animation-range:contain 28.0% contain 33.6%">в </span><span class="wd" style="animation-range:contain 32.0% contain 37.6%">Юго-Восточной </span><span class="wd" style="animation-range:contain 36.0% contain 41.6%">Азии. </span><span class="wd" style="animation-range:contain 40.0% contain 45.6%">Помогаем </span><span class="wd" style="animation-range:contain 44.0% contain 49.6%">компаниям </span><span class="wd" style="animation-range:contain 48.0% contain 53.6%">создавать </span><span class="wd" style="animation-range:contain 52.0% contain 57.6%">web-продукты: </span><span class="wd" style="animation-range:contain 56.0% contain 61.6%;color:var(--v)">быстрый </span><span class="wd" style="animation-range:contain 60.0% contain 65.6%;color:var(--v)">запуск, </span><span class="wd" style="animation-range:contain 64.0% contain 69.6%;color:var(--v)">стабильность </span><span class="wd" style="animation-range:contain 68.0% contain 73.6%;color:var(--v)">и </span><span class="wd" style="animation-range:contain 72.0% contain 77.6%;color:var(--v)">лёгкое </span><span class="wd" style="animation-range:contain 76.0% contain 81.6%;color:var(--v)">масштабирование. </span></p>
+<p class="mono" data-clear style="margin:40px 0 0;font-size:11px;letter-spacing:.16em;color:var(--muted);width:fit-content">→ СИМВОЛ SIAKIERA · НАВЕДИТЕ ИЛИ КЛИКНИТЕ</p>
+</div>
+</div>
+</section>
+
+<section id="stack" class="wrap" data-scene="stack" style="padding-top:60px;padding-bottom:100px">
+<div class="intro" style="min-height:460px">
+<p class="mono label" data-clear>[02] / ТЕХНОЛОГИИ</p>
+<h2 class="doto px h2" data-clear>STACK</h2>
+<p class="lead" data-clear>Инженерный стек и собственный ERP Framework — фундамент каждого продукта. Наведите на слой.</p>
+</div>
+<div class="fly" style="max-width:720px;display:flex;flex-direction:column;gap:10px"><div class="lay" data-layer="0" style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px"><div style="display:flex;align-items:center;gap:16px"><span class="doto" style="font-weight:900;font-size:26px;color:var(--v)">01</span><span class="mono" style="font-size:13px;letter-spacing:.12em">FRONTEND</span></div><span class="mono muted" style="font-size:16px">Astro · React · TypeScript</span></div><div class="lay" data-layer="1" style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px"><div style="display:flex;align-items:center;gap:16px"><span class="doto" style="font-weight:900;font-size:26px;color:var(--v)">02</span><span class="mono" style="font-size:13px;letter-spacing:.12em">DATA &amp; MESSAGING</span></div><span class="mono muted" style="font-size:16px">PostgreSQL · MongoDB · NATS</span></div><div class="lay" data-layer="2" style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px"><div style="display:flex;align-items:center;gap:16px"><span class="doto" style="font-weight:900;font-size:26px;color:var(--v)">03</span><span class="mono" style="font-size:13px;letter-spacing:.12em">BACKEND</span></div><span class="mono muted" style="font-size:16px">Go · Node.js · Python</span></div><div class="lay" data-layer="3" style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px"><div style="display:flex;align-items:center;gap:16px"><span class="doto" style="font-weight:900;font-size:26px;color:var(--v)">04</span><span class="mono" style="font-size:13px;letter-spacing:.12em">INFRASTRUCTURE</span></div><span class="mono muted" style="font-size:16px">Kubernetes · Docker · CI/CD</span></div></div>
+<div class="fly" style="margin-top:24px;max-width:720px;border-radius:28px;background:var(--vd);color:#ffffff;padding:36px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px"><p class="doto" style="margin:0;font-weight:900;font-size:44px;line-height:.9">ERP FRAMEWORK</p><p class="mono" style="margin:0;font-size:12px;letter-spacing:.12em">СОБСТВЕННОЕ ЯДРО</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="mono" style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px">● Общие сущности</span><span class="mono" style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px">● Auth &amp; RBAC</span><span class="mono" style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px">● Workflow</span><span class="mono" style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px">● Data layer</span><span class="mono" style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px">● Интеграции</span></div>
+<p style="margin:0;font-size:18px;line-height:1.5">Бизнес-решения собираются из блоков фреймворка, а не пишутся с нуля. Поддерживаем CRM, ERP, SaaS и Web/API-продукты.</p>
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:.1em;opacity:.85">КОНТЕЙНЕРИЗАЦИЯ · CI/CD · МОНИТОРИНГ</p>
+</div>
+</section>
+
+<section id="services" class="wrap" data-scene="services" style="padding-top:60px;padding-bottom:100px">
+<div class="intro" style="min-height:460px">
+<p class="mono label" data-clear>[03] / УСЛУГИ</p>
+<h2 class="doto px h2" data-clear>SERVICES</h2>
+<p class="lead" data-clear>Пять направлений — каждое как модуль системы. Выберите, и он поднимется.</p>
+</div>
+<div class="fly" style="max-width:720px;display:flex;flex-direction:column;gap:16px">
+<div id="svcList" role="group" aria-label="Услуги" style="display:flex;flex-direction:column;gap:8px"></div>
+<div class="card pad" style="padding:32px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:start;gap:16px"><span id="svcN" class="doto svn" style="font-weight:900;font-size:96px;line-height:.8;color:var(--v)"></span><span class="mono muted" style="font-size:12px;letter-spacing:.12em">MODULE ACTIVE <span style="color:var(--g)">●</span></span></div>
+<p id="svcName" style="margin:0;font-size:30px;font-weight:600;letter-spacing:-.01em"></p>
+<p id="svcText" class="muted" style="margin:0;font-size:18px;line-height:1.6"></p>
+<p id="svcTags" class="mono" style="margin:0;font-size:13px;color:var(--v)"></p>
+</div>
+</div>
+</section>
+
+<section class="wrap" data-scene="terminal" style="padding-top:40px;padding-bottom:100px">
+<div class="intro" style="min-height:340px">
+<h2 class="doto px h2" data-clear style="font-size:clamp(44px,5vw,72px)">CONSOLE</h2>
+<p class="lead" data-clear>Спросите систему о нас — нажмите команду.</p>
+</div>
+<div class="fly card" style="max-width:720px;overflow:hidden">
+<div class="mono muted" style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);font-size:12px"><span>● ● ●  siakiera@core ~</span><span>bash</span></div>
+<div class="mono" style="padding:24px;min-height:220px;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.6">
+<div id="termHist" style="display:flex;flex-direction:column;gap:16px"></div>
+<p style="margin:0"><span style="color:var(--v)">$</span> <span class="blink">▌</span></p>
+</div>
+<div id="termCmds" role="group" aria-label="Команды" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 24px"></div>
+</div>
+</section>
+
+<section id="process" class="wrap" data-scene="process" style="padding-top:60px;padding-bottom:100px">
+<div class="intro" style="min-height:420px">
+<p class="mono label" data-clear>[04] / ПРОЦЕССЫ</p>
+<h2 class="doto px h2" data-clear>PROCESS</h2>
+<p class="lead" data-clear>Две траектории — от анализа до запуска с SLA 24/7. Перематывайте время и следите за кометой.</p>
+</div>
+<div class="fly card pad" style="max-width:720px;padding:32px;display:flex;flex-direction:column;gap:28px">
+<div id="trk" role="group" aria-label="Траектория" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center">
+<label class="mono muted" for="wk" style="font-size:12px;letter-spacing:.12em">ПЕРЕМОТАЙТЕ ВРЕМЯ</label>
+<input id="wk" type="range" min="1" max="8" step="1" value="3" style="flex:1 1 240px;accent-color:var(--v);min-height:44px;cursor:pointer">
+<span id="wkd" class="doto wkd" style="font-weight:900;font-size:48px;line-height:1;min-width:120px"></span>
+</div>
+<div id="wdots" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<div id="steps" style="display:flex;flex-direction:column"></div>
+</div>
+</section>
+
+<section id="jobs" class="wrap" data-scene="jobs" style="padding-top:60px;padding-bottom:100px">
+<div class="intro" style="min-height:420px">
+<p class="mono label" data-clear>[05] / ВАКАНСИИ</p>
+<h2 class="doto px h2" data-clear>JOIN US</h2>
+<p class="lead" data-clear>В команде есть свободное место. Расскажите, почему оно ваше.</p>
+</div>
+<form class="mono fly card form" style="max-width:720px" onsubmit="return false">
+<label>Почему вы нам подходите?<textarea rows="3" class="field" style="border-radius:20px;padding:14px 20px;resize:vertical"></textarea></label>
+<label>Ваши навыки<input type="text" class="field" placeholder="React, Go, Kubernetes…"></label>
+<label>Telegram<input type="text" class="field" placeholder="@username"></label>
+<label>Резюме · PDF, DOC, DOCX<input type="file" accept=".pdf,.doc,.docx" class="field" style="border-radius:24px;border-style:dashed;padding:14px 20px;font-size:14px"></label>
+<button type="button" class="cta" style="margin-top:8px">Отправить отклик ●</button>
+</form>
+</section>
+
+<section id="contacts" class="wrap" data-scene="contacts" style="padding-top:60px;padding-bottom:48px">
+<div style="min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p class="mono label" data-clear>[06] / КОНТАКТЫ</p>
+<h2 class="doto px sayhi" data-clear style="width:fit-content;margin:0;font-weight:900;font-size:clamp(64px,9vw,140px);line-height:.85">SAY HI<span style="color:var(--v)">●</span></h2>
+<p class="lead" data-clear style="max-width:520px">Оставьте контакты — лучше Telegram — и менеджер свяжется с вами. А мы пока присмотрим за курсором.</p>
+</div>
+<form class="mono fly card" style="max-width:720px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:28px" onsubmit="return false">
+<label style="flex:1 1 200px">Имя<input type="text" class="field"></label>
+<label style="flex:1 1 200px">Telegram<input type="text" class="field" placeholder="@username"></label>
+<button type="button" class="cta" style="flex:1 1 160px;min-height:52px">Связаться ●</button>
+</form>
+<p class="mono muted" style="margin:96px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em">© SIAKIERA SOLUTIONS 2026 · ВСЕ ПРАВА ЗАЩИЩЕНЫ · RU / EN</p>
+</section>
+</main>
+
+<script>
+function startScene(cv, self) {
+    const ctx = cv.getContext('2d'); if (!ctx) return () => {};
+    const doc = cv.ownerDocument, win = doc.defaultView || window;
+    const mq = win.matchMedia ? win.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let reduced = mq ? mq.matches : false;
+    const cl = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+    const ss = (t) => { t = cl(t); return t * t * (3 - 2 * t); };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    let W = 1, H = 1, dpr = 1, grid = null, gridKey = '';
+    const resize = () => { const r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(win.devicePixelRatio || 1, 1.5); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gridKey = ''; };
+    const S = 15;
+    const makeGrid = (col) => {
+      const c = doc.createElement('canvas'); c.width = cv.width; c.height = cv.height;
+      const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = col; g.beginPath();
+      for (let y = S / 2; y < H; y += S) for (let x = S / 2; x < W; x += S) { g.moveTo(x + 1, y); g.arc(x, y, 1, 0, 6.283); }
+      g.fill(); return c;
+    };
+    // frame-shared values used by shapes
+    const F = { tm: 0, lx: 0, ly: 0, lz: 1, rot: 0, blink: false, pulse: 0, gx: 0, gy: 0, open: 1, pupil: .11, pp: 0, hl: -1, sel: 0 };
+
+    // ---------- shapes (normalized: height ~1, centred on 0,0) ----------
+    const SN = 40, sph = [];
+    for (let j = 0; j < SN; j++) for (let i = 0; i < SN; i++) { const x = (i + .5) / SN * 2 - 1, y = (j + .5) / SN * 2 - 1; if (x * x + y * y < 1) sph.push({ x, y }); }
+    const shSphere = { n: sph.length, cell: 1 / SN, at(i, o) {
+      const s = sph[i], nz = Math.sqrt(Math.max(0, 1 - s.x * s.x - s.y * s.y));
+      const lam = Math.max(0, s.x * F.lx + s.y * F.ly + nz * F.lz);
+      const I = lam * (.72 + .28 * Math.sin((Math.atan2(s.x, nz) + F.rot) * 5) * Math.cos(s.y * 6)) + (1 - nz) * .18;
+      o.x = s.x * .5; o.y = s.y * .5; o.I = I; o.V = I > .78; } };
+
+    const G = ["                                8  8                                ", "                            55678  77665                            ", "                          55 6577 78766 55                          ", "                       4224556645225466 55 23                       ", "                      6832 54522566522544 3386                      ", "                    014662344158888885134226741                     ", "                    2174652 268877777961 2564711                    ", "                   03057464227766666677224757603                    ", "                   053357462376555555563164753250                   ", "                   056465753265555555563257563550                   ", "                   059367472143333333352264753950                   ", "              4    046623545123222222431455336540                   ", "            444454  1558520001211111120000257551                    ", "          4 43334 4 0235674335343553435333765320                    ", "          441686124  01233334756566474744433210                     ", "         45267577334  002121343255553243121200                      ", "          445545572  00120112022245222121102200                     ", "         44454445724304223412564353436521432240                     ", "          424444452  02310111387332378301101320                     ", "         44235454134  023311323658847323113420                      ", "          540011034    0010326305884026230100     599               ", "     444    03430      0121243526886253420210    6699       444     ", "  455 44554 01210     012421334589984443124210  867679   45545 554  ", " 54555 555 5 152      033440333356654333043330 68655589   455 55555 ", "  445545445  173      254340032336633320043452955775467  545545544  ", " 44444 44444 142     0457452202524425201154647565577565754444 44444 ", " 5 4444 44 5 01031   03243333337122263224334174576886746  44  444 5 ", " 544 444 442355454  144145264327222372336254255578998867444 444 445 ", "  4 44 44 412443340156815846541267762154747615757899988534  4 44 4  ", " 44 4 444 414645110357802354355124420533443201222333332101 44444 44 ", " 44 44444 414554230457632334365322223553433221667777777650 44444 44 ", "  44 4 4 44144321214687613343234565543435432415566666554304 4 4 44  ", " 5544 4 44 1433302145654213546523333366454123213323333341144 4 44 5 ", " 55 44 445511211243045341621356466664753036256003493735015 44 44 55 ", " 555 4 4   401121547353204532243566534335541544254736352245 4 4 555 ", " 444444444340313115852230133444311113555430144213362524113444444444 ", " 675566565761025036751310112334568865433211132542221201157565865576 ", " 767765767582214044550210224569986699966422122847200001474867567667 ", " 555556465653103023330200122456666666665221032442443204656464655555 ", "             00201211110012234555555554322101111100110              ", " 5 44454445 43010037887531345666777766664313568864111044 5 445 4444 ", "  4444 4 4 4 300045778876621344445544443035758876531034 4 4 4 4444  ", " 445544454445420344666777563124468864421457456544322044444455445544 ", " 44  444 444  4132345555674742025775301535344423211104  444 444  44 ", " 444444444444441333333345665654223321264553334432122044444444444444 ", "               02332233344766767112036346322344322230               ", "            01201121122223465663231242131112222211111210            ", "            04520122112223346532776311124431111111102640            ", "           12654012421133334622678887788855301111100455210          ", "          024443001221112456114566488999889961222101344320          ", "        0334554432112222464101234436666665555111112345544330        ", "        0455555543202335400110012223555551031001133455555540        ", "        0123222322121111111111111221111221122111222223222310        ", "        0366345754395346633465434764346743368434843367435740        ", "        0566756666567467775776646666466665777747664666666650        ", "        0376466674574884597567696666958657954874756366556550        ", "        0123222322222244342232244333422322433422222223222410        ", "        0000000000000000000000000000000000000000000000000000        "], SR = G.length, SC = G[0].length, sym = [];
+    for (let r = 0; r < SR; r++) for (let c = 0; c < SC; c++) {
+      const ch = G[r][c]; if (ch === ' ') continue;
+      let tag = 0;
+      if (c >= 45 && c <= 58 && r >= 19 && r <= 29) tag = 1;
+      else if (Math.hypot(c - 14.8, r - 16.7) < 5.6) tag = 2;
+      else if ((Math.abs(c - 29.5) < 1.7 || Math.abs(c - 38) < 1.7) && Math.abs(r - 20.6) < 1.3) tag = 3;
+      else if (Math.hypot(c - 33.8, r - 8) < 4.6) tag = 4;
+      sym.push({ u: (c + .5 - SC / 2) / SR, w: (r + .5 - SR / 2) / SR, v: (+ch + 1) / 10, tag, ph: Math.random() * 6.283 });
+    }
+    const shSymbol = { n: sym.length, cell: 1 / SR, at(i, o) {
+      const b = sym[i]; let I = b.v, V = false;
+      if (b.tag === 1) { const f = .55 + .45 * Math.sin(F.tm * 7 + b.ph + b.w * 30); I = Math.min(1, b.v * (.6 + .7 * f)); V = I > .55; }
+      else if (b.tag === 2) { I = Math.min(1, b.v * (.55 + .65 * F.pulse)); V = b.v > .35 && F.pulse > .45; }
+      else if (b.tag === 3) { I = F.blink ? .05 : Math.max(.85, b.v); V = !F.blink; }
+      else if (b.tag === 4) { I = Math.min(1, b.v * (.85 + .2 * Math.sin(F.tm * 1.2 + b.u * 8))); V = b.v > .8; }
+      else I = b.v * (.86 + .14 * Math.sin(b.u * 14 - F.tm * 2.2 + b.w * 5));
+      o.x = b.u; o.y = b.w; o.I = I; o.V = V; } };
+
+    const LG = 16, lay = [];
+    for (let L = 0; L < 4; L++) for (let a = 0; a <= LG; a++) for (let b = 0; b <= LG; b++) lay.push({ L, A: a / LG * 2 - 1, B: b / LG * 2 - 1, edge: a === 0 || a === LG || b === 0 || b === LG });
+    const shLayers = { n: lay.length, cell: .042, at(i, o) {
+      const p = lay[i], hl = F.hl, on = p.L === hl;
+      const sep = .2 + .03 * Math.sin(F.tm * .9) + (hl >= 0 ? .05 : 0);
+      o.x = (p.A - p.B) * .4 + (on ? .07 : 0);
+      o.y = (p.A + p.B) * .115 + (p.L - 1.5) * sep + .012 * Math.sin(F.tm * 1.3 + p.L) - (on ? .03 : 0);
+      o.I = p.edge ? 1 : .34 + .14 * Math.sin(p.A * 4 + F.tm * 2 + p.L);
+      o.V = on || (hl < 0 && p.edge && ((F.tm * .6) % 4 | 0) === p.L); } };
+
+    const CP = [[0, 0], [0, -1], [1, 0], [-1, 0], [0, 1]], FN = 6, cub = [];
+    for (let c = 0; c < 5; c++) for (let f = 0; f < 3; f++) for (let u = 0; u <= FN; u++) for (let v = 0; v <= FN; v++) cub.push({ c, f, u: u / FN, v: v / FN, edge: u === 0 || u === FN || v === 0 || v === FN });
+    const shCubes = { n: cub.length, cell: .034, at(i, o) {
+      const p = cub[i], g = CP[p.c], on = p.c === F.sel;
+      let x, y, z; if (p.f === 0) { x = p.u; y = p.v; z = 1; } else if (p.f === 1) { x = p.u; y = 1; z = 1 - p.v; } else { x = 1; y = p.u; z = 1 - p.v; }
+      const lift = on ? .5 + .08 * Math.sin(F.tm * 2.2) : .05 * Math.sin(F.tm * 1.1 + p.c * 1.7);
+      const px = g[0] * 1.45 + x - .5, py = g[1] * 1.45 + y - .5, pz = z - .5 + lift;
+      o.x = (px - py) * .866 * .2; o.y = (px + py) * .5 * .2 - pz * .2;
+      o.I = (p.f === 0 ? .95 : p.f === 1 ? .6 : .38) + (p.edge ? .3 : 0); o.V = on && (p.f === 0 || p.edge); } };
+
+    const BM = { '<': ['....#', '...#.', '..#..', '.#...', '..#..', '...#.', '....#'], '/': ['....#', '....#', '...#.', '..#..', '.#...', '#....', '#....'], '>': ['#....', '.#...', '..#..', '...#.', '..#..', '.#...', '#....'] };
+    const gl = [];
+    '</>'.split('').forEach((ch, ci) => BM[ch].forEach((row, r) => row.split('').forEach((v, c) => { if (v === '#') for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) gl.push({ x: (ci * 6 + c) * 2 + dx, y: r * 2 + dy, k: ci }); })));
+    for (let x = 36; x < 46; x++) for (let y = 12; y < 14; y++) gl.push({ x, y, k: 3 });
+    const shGlyph = { n: gl.length, cell: 1 / 14, at(i, o) {
+      const p = gl[i]; o.x = (p.x + .5 - 23) / 14; o.y = (p.y + .5 - 7) / 14;
+      if (p.k === 3) { const on = (F.tm % 1.1) < .6; o.I = on ? 1 : 0; o.V = true; }
+      else if (p.k === 1) { o.I = .7 + .3 * F.pulse; o.V = true; }
+      else { o.I = .85 + .15 * Math.sin(F.tm * 3 - p.x * .3); o.V = false; } } };
+
+    const curveY = (x) => .2 * Math.sin(x * 2.4 + .6), pth = [];
+    for (let x = -1.1; x <= 1.1; x += .028) for (const row of [-1, 1]) pth.push({ k: 0, x, row });
+    for (let n = 0; n < 5; n++) { for (let a = 0; a < 16; a++) pth.push({ k: 1, n, a: a / 16 * 6.283, r: .085 }); for (let a = 0; a < 7; a++) pth.push({ k: 2, n, a: a / 7 * 6.283, r: a ? .04 : 0 }); }
+    for (let j = 0; j < 46; j++) pth.push({ k: 3, j });
+    const shPath = { n: pth.length, cell: .034, at(i, o) {
+      const p = pth[i], pp = F.pp;
+      if (p.k === 0) { o.x = p.x; o.y = curveY(p.x) + p.row * .016; const done = (p.x + 1) / 2 <= pp; o.I = done ? .95 : .4; o.V = done; }
+      else if (p.k === 1 || p.k === 2) { const cx = -1 + p.n * .5, done = pp >= p.n / 4 - .001; o.x = cx + Math.cos(p.a) * p.r; o.y = curveY(cx) + Math.sin(p.a) * p.r; o.I = p.k === 1 ? 1 : (done ? 1 : 0); o.V = done; }
+      else { const pos = -1 + pp * 2 - p.j * .014, wob = p.j ? Math.sin(F.tm * 9 + p.j) * .022 * (p.j / 46) : 0; o.x = pos; o.y = curveY(pos) + wob; o.I = p.j < 6 ? 1.15 : 1 - p.j / 46; o.V = p.j < 14; } } };
+
+    const SLOT = [[-.55, -.3], [0, -.3], [.55, -.3], [-.55, .38], [0, .38], [.55, .38]], team = [];
+    for (let s = 0; s < 6; s++) {
+      for (const [rr, cnt] of [[0, 1], [.03, 8], [.06, 14], [.09, 20]]) for (let a = 0; a < cnt; a++) team.push({ s, hx: Math.cos(a / cnt * 6.283) * rr, hy: Math.sin(a / cnt * 6.283) * rr - .1, out: rr === .09 });
+      for (let yy = 0; yy < 5; yy++) { const w = .1 + yy * .028; for (let x = -w; x <= w + .001; x += .034) team.push({ s, hx: x, hy: .04 + yy * .034, out: yy === 0 || Math.abs(x) > w - .034 }); }
+    }
+    const shTeam = { n: team.length, cell: .036, at(i, o) {
+      const p = team[i], sl = SLOT[p.s], empty = p.s === 5, bob = .02 * Math.sin(F.tm * 2 + p.s * 1.3);
+      o.x = sl[0] + p.hx; o.y = sl[1] + p.hy + bob;
+      if (empty) { o.I = p.out ? .55 + .45 * F.pulse : 0; o.V = true; } else { o.I = p.hy < 0 ? .95 : .62; o.V = false; } } };
+
+    const eye = [];
+    for (let k = 0; k < 64; k++) { const t = k / 63 * 2 - 1; for (let row = 0; row < 2; row++) { eye.push({ k: 0, t, row }); eye.push({ k: 1, t, row }); } }
+    for (let s = 0; s < 28; s++) for (let j = 0; j < 5; j++) eye.push({ k: 2, s, j });
+    for (let a = 0; a < 26; a++) eye.push({ k: 5, a: a / 26 * 6.283 });
+    for (let a = 0; a < 7; a++) eye.push({ k: 3, dx: (a % 3 - 1) * .018, dy: ((a / 3) | 0) * .018 - .018 });
+    for (let l = 0; l < 9; l++) for (let j = 1; j <= 5; j++) eye.push({ k: 4, l, j });
+    for (let x = 0; x < 48; x++) eye.push({ k: 6, x: x / 47 * 2 - 1 });
+    const lidU = (x) => .4 * F.open * (1 - x * x), lidL = (x) => .3 * F.open * (1 - x * x);
+    const inEye = (x, y) => { const xx = x / .82; return Math.abs(xx) < 1 && y > -lidU(xx) + .025 && y < lidL(xx) - .025; };
+    const shEye = { n: eye.length, cell: .03, at(i, o) {
+      const p = eye[i], E = .82;
+      if (p.k === 0) { o.x = p.t * E; o.y = -lidU(p.t) - p.row * .026; o.I = p.row ? .5 : 1; o.V = false; }
+      else if (p.k === 1) { o.x = p.t * E; o.y = lidL(p.t) + p.row * .026; o.I = p.row ? .5 : 1; o.V = false; }
+      else if (p.k === 2) {
+        const a = p.s / 28 * 6.283 + F.tm * .35, r = F.pupil + .03 + p.j * (.27 - F.pupil - .03) / 4;
+        o.x = F.gx + Math.cos(a) * r; o.y = F.gy + Math.sin(a) * r;
+        const wave = .5 + .5 * Math.sin(F.tm * 4 - p.j * .9 + p.s);
+        o.I = inEye(o.x, o.y) ? .45 + .55 * wave : 0; o.V = p.s % 2 === 0; }
+      else if (p.k === 5) { const r = F.pupil + .005; o.x = F.gx + Math.cos(p.a - F.tm * .8) * r; o.y = F.gy + Math.sin(p.a - F.tm * .8) * r; o.I = inEye(o.x, o.y) ? .55 + .45 * F.pulse : 0; o.V = true; }
+      else if (p.k === 3) { o.x = F.gx - .07 + p.dx; o.y = F.gy - .08 + p.dy; o.I = F.open > .5 ? 1 : 0; o.V = false; }
+      else if (p.k === 4) {
+        const ang = -Math.PI / 2 + (p.l - 4) * .2, base = .44 * Math.max(F.open, .15) + .05, len = .55 + .45 * Math.sin(F.tm * 2 + p.l * 1.7);
+        const d = base + p.j * .045 * len; o.x = Math.cos(ang) * d * 1.05; o.y = Math.sin(ang) * d; o.I = 1 - p.j * .14; o.V = p.l % 2 === 0; }
+      else { const ph = (F.tm % 3.2) / 3.2, y = -.4 + ph * .7; o.x = p.x * E; o.y = y; o.I = inEye(o.x, o.y) ? .9 : 0; o.V = true; } } };
+
+    const ORDER = ['warp', 'about', 'stack', 'services', 'terminal', 'process', 'jobs', 'contacts'];
+    const SHAPE = { warp: shSphere, about: shSymbol, stack: shLayers, services: shCubes, terminal: shGlyph, process: shPath, jobs: shTeam, contacts: shEye };
+    const N = Math.max(...ORDER.map((k) => SHAPE[k].n));
+    const perm = {};
+    for (const k of ORDER) { const a = []; for (let i = 0; i < N; i++) a.push(i); for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } perm[k] = a; }
+    const P = [];
+    for (let k = 0; k < N; k++) { const a = Math.random() * 6.283; P.push({ dx: Math.cos(a) * (.3 + Math.random() * .9), dy: Math.sin(a) * (.3 + Math.random() * .9), hx: Math.random() * 2 - 1, hy: Math.random() * 2 - 1, ox: 0, oy: 0, vx: 0, vy: 0 }); }
+    const sparks = [];
+    let mx = -9999, my = -9999, raf = 0, t0 = performance.now(), last = 0, cur = null, blinkUntil = 0, gx = 0, gy = 0;
+    const els = {};
+    const getEl = (k) => { if (!els[k] || !els[k].isConnected) els[k] = doc.querySelector('[data-scene="' + k + '"]'); return els[k]; };
+    const oA = {}, oB = {};
+    const draw = (now) => {
+      const T = self.T || { bg: '#000000', fg: '#ffffff', dim: '#262626', soft: '#4a4a4a' };
+      const dt = last ? Math.min(50, now - last) / 16.7 : 1; last = now;
+      const tm = reduced ? 0 : (now - t0) / 1000;
+      const vh = win.innerHeight || H, preview = vh > 1500, mid = vh / 2;
+      // which scene / transition
+      let ia = 0, ib = 0, m = 0, wp = 0;
+      if (!preview) {
+        const rs = ORDER.map((k) => { const el = getEl(k); return el ? el.getBoundingClientRect() : null; });
+        const rw = rs[0]; if (rw && rw.height > vh) wp = cl(-rw.top / (rw.height - vh));
+        let i = 0; for (let k = 0; k < rs.length; k++) if (rs[k] && rs[k].top <= mid) i = k;
+        const r = rs[i], Z = Math.min(260, vh * .3);
+        if (r) {
+          const dBot = r.bottom - mid, dTop = mid - r.top;
+          if (dBot < Z && i < ORDER.length - 1) { ia = i; ib = i + 1; m = cl(.5 - dBot / (2 * Z)); }
+          else if (dTop < Z && i > 0) { ia = i - 1; ib = i; m = cl(.5 + dTop / (2 * Z)); }
+          else { ia = ib = i; }
+        }
+      }
+      const e = ss(m), burst = ia === ib ? 0 : Math.pow(Math.sin(Math.PI * m), 1.4);
+      // frame shared
+      F.tm = tm; F.pulse = .5 + .5 * Math.sin(tm * 2.4); F.blink = (tm % 4.2) < .16;
+      const la = tm * .35 + wp * 3; let lx = Math.cos(la) * .75, ly = -.45, lz = .55 + Math.sin(la) * .2; const ln = Math.hypot(lx, ly, lz); F.lx = lx / ln; F.ly = ly / ln; F.lz = lz / ln; F.rot = tm * .5 + wp * 4;
+      F.hl = self.hl == null ? -1 : self.hl; F.sel = (self.state && self.state.sel) | 0;
+      F.pp += ((self.procPos || 0) - F.pp) * (reduced ? 1 : .08);
+      const mob = W < 760;
+      const anchor = (k) => {
+        if (mob) {
+          if (k === 'warp') { const R = W * .42 * (1 + 1.6 * wp * wp); return { x: lerp(W * .62, W * .5, ss(wp * 1.3)), y: H * .66, h: R * 2 }; }
+          const MH = { about: .72, stack: .52, services: .78, terminal: .26, process: .4, jobs: .62, contacts: .52 }[k] || .5;
+          return { x: W * .5, y: H * (k === 'contacts' ? .3 : .28), h: Math.min(H * .34, W * MH) };
+        }
+        if (k === 'warp') { const R = Math.min(H * .3, W * .26) * (1 + 2.2 * wp * wp); return { x: lerp(W * .75, W * .5, ss(wp * 1.3)), y: H * .5, h: R * 2 }; }
+        if (k === 'about') return { x: W * .76, y: H * .53, h: Math.min(H * .62, W * .36) };
+        if (k === 'stack') return { x: W * .73, y: H * .5, h: Math.min(H * .5, W * .27) };
+        if (k === 'services') return { x: W * .74, y: H * .52, h: Math.min(H * .62, W * .42) };
+        if (k === 'terminal') return { x: W * .73, y: H * .5, h: Math.min(H * .24, W * .12) };
+        if (k === 'process') return { x: W * .72, y: H * .46, h: Math.min(H * .38, W * .25) };
+        if (k === 'jobs') return { x: W * .74, y: H * .5, h: Math.min(H * .5, W * .3) };
+        return { x: W * .73, y: H * .42, h: Math.min(H * .45, W * .27) };
+      };
+      const ka = ORDER[ia], kb = ORDER[ib], A = anchor(ka), B = anchor(kb), SA = SHAPE[ka], SB = SHAPE[kb];
+      // eye gaze
+      const EA = anchor('contacts');
+      let tgx = Math.sin(tm * .7) * .12, tgy = Math.cos(tm * .5) * .05;
+      if (mx > -999) { const dx = (mx - EA.x) / EA.h, dy = (my - EA.y) / EA.h, d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 1.1); tgx = dx / d * .26 * f; tgy = dy / d * .11 * f; }
+      gx += (tgx - gx) * (reduced ? 1 : .18); gy += (tgy - gy) * (reduced ? 1 : .18); F.gx = gx; F.gy = gy;
+      const near = mx > -999 && Math.hypot(mx - EA.x, my - EA.y) < EA.h * .5;
+      F.pupil += ((near ? .165 : .11) - F.pupil) * .1;
+      const bl = tm < blinkUntil ? 1 : ((tm % 3.8) < .18 ? 1 : 0);
+      F.open += ((bl ? .02 : 1) - F.open) * (reduced ? 1 : .45);
+      cur = { x: lerp(A.x, B.x, e), y: lerp(A.y, B.y, e), r: lerp(A.h, B.h, e) * .65, key: e < .5 ? ka : kb, hold: ia === ib };
+      // clear zones
+      const clears = [];
+      doc.querySelectorAll('[data-clear]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > -20 && r.top < H + 20 && r.width > 0) clears.push([r.left - 16, r.top - 12, r.right + 16, r.bottom + 12]); });
+      const inClear = (x, y) => { for (let i = 0; i < clears.length; i++) { const c = clears[i]; if (x > c[0] && x < c[2] && y > c[1] && y < c[3]) return true; } return false; };
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = T.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+      const key = T.dim + W + 'x' + H; if (gridKey !== key) { grid = makeGrid(T.dim); gridKey = key; }
+      ctx.drawImage(grid, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pf = new Path2D(), pv = new Path2D(), pd = new Path2D();
+      if (mx > -999) {
+        const R0 = 170;
+        for (let y = S / 2 + Math.floor(Math.max(0, my - R0) / S) * S; y < Math.min(H, my + R0); y += S)
+          for (let x = S / 2 + Math.floor(Math.max(0, mx - R0) / S) * S; x < Math.min(W, mx + R0); x += S) {
+            const d2 = (x - mx) * (x - mx) + (y - my) * (y - my); if (d2 > R0 * R0) continue;
+            const I = Math.exp(-d2 / 7000); if (I < .08) continue;
+            const r = 1 + I * 4.5, tp = inClear(x, y) ? pd : (I > .8 ? pv : pf); tp.moveTo(x + r, y); tp.arc(x, y, r, 0, 6.283);
+          }
+      }
+      const K = Math.max(W, H) * .5, pa = perm[ka], pb = perm[kb];
+      for (let i = 0; i < N; i++) {
+        const p = P[i];
+        let xa, ya, ra = 0, va = false;
+        const ja = pa[i];
+        if (ja < SA.n) { SA.at(ja, oA); xa = A.x + oA.x * A.h; ya = A.y + oA.y * A.h; ra = SA.cell * A.h * .5 * (.2 + Math.min(1.15, oA.I) * .85); va = oA.V; }
+        else { xa = A.x + p.hx * A.h * .4; ya = A.y + p.hy * A.h * .4; }
+        let x = xa, y = ya, r = ra, V = va;
+        if (ia !== ib) {
+          let xb, yb, rb = 0, vb = false; const jb = pb[i];
+          if (jb < SB.n) { SB.at(jb, oB); xb = B.x + oB.x * B.h; yb = B.y + oB.y * B.h; rb = SB.cell * B.h * .5 * (.2 + Math.min(1.15, oB.I) * .85); vb = oB.V; }
+          else { xb = B.x + p.hx * B.h * .4; yb = B.y + p.hy * B.h * .4; }
+          x = lerp(xa, xb, e) + p.dx * K * burst; y = lerp(ya, yb, e) + p.dy * K * burst;
+          r = lerp(ra, rb, e); if (burst > .2) r = Math.min(Math.max(r, 1.3 * burst), 3.4);
+          V = e < .5 ? va : vb;
+        }
+        if (!reduced) {
+          const qx = x + p.ox - mx, qy = y + p.oy - my, d = Math.hypot(qx, qy);
+          if (d < 120 && d > .1) { const f = (1 - d / 120) * 2.4 * dt; p.vx += qx / d * f; p.vy += qy / d * f; }
+          p.vx += -p.ox * .055 * dt; p.vy += -p.oy * .055 * dt; p.vx *= .86; p.vy *= .86; p.ox += p.vx * dt; p.oy += p.vy * dt;
+        }
+        x += p.ox; y += p.oy;
+        if (r < .4 || x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+        let tp; if (inClear(x, y)) { tp = pd; r = Math.min(r, 1.6); } else tp = V ? pv : pf;
+        tp.moveTo(x + r, y); tp.arc(x, y, r, 0, 6.283);
+      }
+      if (!reduced && ia === ib && ka === 'about') {
+        if (Math.random() < .55 * dt) sparks.push({ x: A.x + ((51 + Math.random() * 6) - SC / 2) / SR * A.h, y: A.y + (19 - SR / 2) / SR * A.h, vy: -(.5 + Math.random() * 1.1) * A.h / 400, ph: Math.random() * 6.28, life: 1, h: A.h });
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const k = sparks[i]; k.life -= .012 * dt; k.y += k.vy * dt * 2.2; k.x += Math.sin(tm * 3 + k.ph) * .35;
+        if (k.life <= 0 || ka !== 'about') { sparks.splice(i, 1); continue; }
+        const r = 1 + k.life * 2.4 * Math.max(.6, k.h / 500), tp = k.life > .45 ? pv : pf; tp.moveTo(k.x + r, k.y); tp.arc(k.x, k.y, r, 0, 6.283);
+      }
+      ctx.fillStyle = T.soft; ctx.fill(pd); ctx.fillStyle = T.fg; ctx.fill(pf); ctx.fillStyle = '#8f75ff'; ctx.fill(pv);
+    };
+    const loop = (now) => { if (!doc.hidden) draw(now); raf = win.requestAnimationFrame(loop); };
+    const once = () => win.requestAnimationFrame(draw);
+    const onScroll = () => { if (reduced) once(); };
+    const onMove = (ev) => { mx = ev.clientX; my = ev.clientY; if (reduced) once(); };
+    let tOut = 0;
+    const onTouch = (ev) => { const t = ev.touches && ev.touches[0]; if (!t) return; mx = t.clientX; my = t.clientY; win.clearTimeout(tOut); tOut = win.setTimeout(() => { mx = my = -9999; }, 1600); if (reduced) once(); };
+    const onOver = (ev) => { const el = ev.target && ev.target.closest ? ev.target.closest('[data-layer]') : null; self.hl = el ? +el.getAttribute('data-layer') : -1; if (reduced) once(); };
+    const onLeave = () => { mx = my = -9999; if (reduced) once(); };
+    const onDown = (ev) => {
+      if (reduced || !cur || !cur.hold || (ev.target && ev.target.closest && ev.target.closest('a,button,input,label,select,textarea,form'))) return;
+      if (Math.hypot(ev.clientX - cur.x, ev.clientY - cur.y) > cur.r) return;
+      if (cur.key === 'contacts') blinkUntil = (performance.now() - t0) / 1000 + .3;
+      for (const p of P) { const a = Math.random() * 6.283, f = 10 + Math.random() * 26; p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; }
+    };
+    const onResize = () => { resize(); once(); };
+    const start = () => { win.cancelAnimationFrame(raf); if (reduced) once(); else raf = win.requestAnimationFrame(loop); };
+    const onMq = () => { reduced = mq.matches; start(); };
+    resize();
+    win.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    win.addEventListener('mousemove', onMove, { passive: true });
+    win.addEventListener('touchstart', onTouch, { passive: true });
+    win.addEventListener('touchmove', onTouch, { passive: true });
+    doc.addEventListener('mouseover', onOver);
+    win.addEventListener('pointerdown', onDown);
+    doc.addEventListener('mouseleave', onLeave);
+    win.addEventListener('resize', onResize);
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq); }
+    self.redraw = once;
+    start();
+    return () => {
+      win.cancelAnimationFrame(raf);
+      win.removeEventListener('scroll', onScroll, { capture: true }); win.removeEventListener('mousemove', onMove); win.removeEventListener('touchstart', onTouch); win.removeEventListener('touchmove', onTouch); win.clearTimeout(tOut); doc.removeEventListener('mouseover', onOver);
+      win.removeEventListener('pointerdown', onDown); doc.removeEventListener('mouseleave', onLeave); win.removeEventListener('resize', onResize);
+      if (mq) { if (mq.removeEventListener) mq.removeEventListener('change', onMq); else mq.removeListener(onMq); }
+    };
+  }
+
+(function () {
+  var THEMES = {
+    dark: { bg: '#000000', fg: '#ffffff', muted: '#a3a3a3', muted2: '#333333', line: '#2b2b2b', panel: 'rgba(10,10,10,.88)', glass: 'rgba(0,0,0,.6)', dim: '#262626', soft: '#4a4a4a' },
+    light: { bg: '#f1f1ef', fg: '#0b0b0b', muted: '#555555', muted2: '#c9c9c6', line: '#cfcfcc', panel: 'rgba(255,255,255,.9)', glass: 'rgba(241,241,239,.65)', dim: '#d2d2ce', soft: '#b5b5b0' }
+  };
+  var app = { state: { sel: 0, week: 3, track: 'erp', theme: 'dark', hist: [] }, hl: -1, procPos: 0, T: THEMES.dark };
+  var $ = function (id) { return document.getElementById(id); };
+  var redraw = function () { if (app.redraw) app.redraw(); };
+
+  var SVC = [
+    { n: '01', name: 'CRM / ERP системы', text: 'Автоматизация внутренних процессов компании: продажи, склад, финансы и документооборот в одной системе.', tags: 'CRM · ERP · WORKFLOW' },
+    { n: '02', name: 'SaaS-решения', text: 'Мультиарендные облачные платформы с подписками, ролями и биллингом.', tags: 'MULTI-TENANT · CLOUD · RBAC' },
+    { n: '03', name: 'API & интеграции', text: 'Связываем сервисы, платёжные и внешние системы в единый поток данных.', tags: 'REST · gRPC · NATS' },
+    { n: '04', name: 'UI/UX дизайн', text: 'Проектируем интерфейсы от сценариев до дизайн-системы и кликабельного прототипа.', tags: 'FIGMA · ДИЗАЙН-СИСТЕМЫ · ПРОТОТИПЫ' },
+    { n: '05', name: 'Web-приложения', text: 'Быстрые и надёжные приложения, готовые к росту нагрузки.', tags: 'ASTRO · REACT · TYPESCRIPT' }
+  ];
+  function renderServices() {
+    var s = app.state.sel;
+    $('svcList').innerHTML = SVC.map(function (x, i) {
+      var on = i === s;
+      return '<button type="button" data-i="' + i + '" aria-pressed="' + on + '" style="min-height:60px;padding:0 24px;border-radius:999px;border:1px solid ' + (on ? 'var(--vd)' : 'var(--line)') + ';background:' + (on ? 'var(--vd)' : 'var(--panel)') + ';color:' + (on ? '#ffffff' : 'var(--fg)') + ';display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:500;cursor:pointer;text-align:left"><span>' + x.name + '</span><span class="mono" style="font-size:12px">' + x.n + '</span></button>';
+    }).join('');
+    var c = SVC[s]; $('svcN').textContent = c.n; $('svcName').textContent = c.name; $('svcText').textContent = c.text; $('svcTags').textContent = c.tags;
+  }
+  $('svcList').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; app.state.sel = +b.getAttribute('data-i'); renderServices(); redraw(); });
+
+  var OUT = {
+    'whoami': ['Siakiera Solutions — full-cycle разработка IT-продуктов', 'на собственной экосистеме · Юго-Восточная Азия'],
+    'stack --all': ['frontend:  Astro, React, TypeScript', 'data:      PostgreSQL, MongoDB, NATS', 'backend:   Go, Node.js, Python', 'infra:     Kubernetes, Docker, CI/CD'],
+    'erp --core': ['entities · auth & rbac · workflow · data layer · integrations', 'решения собираются из блоков, а не пишутся с нуля'],
+    'ping': ['200 OK · менеджер свяжется в Telegram'],
+    'hire --me': ['есть свободное место → раздел [05] Вакансии']
+  };
+  app.state.hist = [{ cmd: 'whoami', lines: OUT.whoami }];
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderTerm() {
+    $('termHist').innerHTML = app.state.hist.map(function (h) {
+      return '<div><p style="margin:0"><span style="color:var(--v)">$</span> ' + esc(h.cmd) + '</p>' + h.lines.map(function (l) { return '<p class="muted" style="margin:0;white-space:pre-wrap">' + esc(l) + '</p>'; }).join('') + '</div>';
+    }).join('');
+  }
+  $('termCmds').innerHTML = Object.keys(OUT).map(function (k) { return '<button type="button" class="cmd mono" data-cmd="' + esc(k) + '" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:13px;cursor:pointer">' + esc(k) + '</button>'; }).join('');
+  $('termCmds').addEventListener('click', function (e) { var b = e.target.closest('[data-cmd]'); if (!b) return; var k = b.getAttribute('data-cmd'); app.state.hist = app.state.hist.concat([{ cmd: k, lines: OUT[k] }]).slice(-3); renderTerm(); });
+
+  var TR = {
+    erp: { name: 'ERP Framework', max: 8, steps: [
+      { n: 'Анализ', t: '1–2 недели', end: 2 }, { n: 'Auth & RBAC и Data layer', t: 'готово в ядре', end: 2 },
+      { n: 'Workflow и интеграции', t: 'готово в ядре', end: 2 }, { n: 'Кастомизация', t: '1–3 недели', end: 5 },
+      { n: 'Запуск · SLA 24/7', t: 'мониторинг постоянно', end: 1e9 }] },
+    full: { name: 'Полный цикл', max: 20, steps: [
+      { n: 'Анализ', t: '1–2 недели', end: 2 }, { n: 'Дизайн', t: '1–3 недели · кликабельный прототип', end: 5 },
+      { n: 'Разработка', t: '4–12 недель · рабочая версия каждые 2 недели', end: 17 }, { n: 'DevOps и QA', t: '1–2 недели', end: 19 },
+      { n: 'Запуск · SLA', t: 'мониторинг постоянно', end: 1e9 }] }
+  };
+  function renderProcess(fromSlider) {
+    var st = app.state, tr = TR[st.track], wk = Math.min(st.week, tr.max);
+    $('trk').innerHTML = ['erp', 'full'].map(function (id) { var on = st.track === id; return '<button type="button" class="pill" data-track="' + id + '" aria-pressed="' + on + '" style="font-weight:600;font-size:15px;' + (on ? 'background:var(--fg);color:var(--bg);border-color:var(--fg)' : '') + '">' + TR[id].name + '</button>'; }).join('');
+    var slider = $('wk'); slider.max = tr.max; if (!fromSlider) slider.value = wk;
+    $('wkd').textContent = 'W' + (wk < 10 ? '0' : '') + wk;
+    var cur = tr.steps.findIndex(function (s) { return wk <= s.end; }); if (cur < 0) cur = 4;
+    var startW = cur ? tr.steps[cur - 1].end : 0, endW = tr.steps[cur].end;
+    var frac = endW > 1e8 ? 0 : Math.max(0, Math.min(1, (wk - startW) / Math.max(1, endW - startW)));
+    app.procPos = Math.min(1, (cur + frac) / 4);
+    var dots = '';
+    for (var w = 1; w <= tr.max; w++) { var si = tr.steps.findIndex(function (s) { return w <= s.end; }); var c = si >= 4 ? 'var(--g)' : si % 2 ? 'var(--v)' : 'var(--fg)'; var lit = w <= wk; dots += '<span style="width:18px;height:18px;border-radius:50%;background:' + (lit ? c : 'transparent') + ';border:1px solid ' + (lit ? c : 'var(--line)') + '"></span>'; }
+    $('wdots').innerHTML = dots;
+    $('steps').innerHTML = tr.steps.map(function (s, i) {
+      var done = i < cur, now = i === cur;
+      return '<div style="display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)"><span class="mono" style="width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;background:' + (now ? 'var(--vd)' : 'transparent') + ';color:' + (now ? '#fff' : done ? 'var(--fg)' : 'var(--muted)') + ';border:1px solid ' + (now ? 'var(--vd)' : 'var(--line)') + '">' + (done ? '✓' : now ? '●' : (i + 1)) + '</span><div style="flex:1"><p style="margin:0;font-size:17px;font-weight:600;color:' + (done || now ? 'var(--fg)' : 'var(--muted)') + '">' + s.n + '</p><p class="mono muted" style="margin:4px 0 0;font-size:12px">' + s.t + '</p></div></div>';
+    }).join('');
+  }
+  $('trk').addEventListener('click', function (e) { var b = e.target.closest('[data-track]'); if (!b) return; app.state.track = b.getAttribute('data-track'); app.state.week = Math.min(app.state.week, TR[app.state.track].max); renderProcess(); redraw(); });
+  $('wk').addEventListener('input', function (e) { app.state.week = parseInt(e.target.value, 10) || 1; renderProcess(true); redraw(); });
+
+  function applyTheme(name) {
+    app.state.theme = name; var T = THEMES[name]; app.T = T;
+    var r = document.documentElement.style;
+    ['bg', 'fg', 'muted', 'muted2', 'line', 'panel', 'glass'].forEach(function (k) { r.setProperty('--' + k, T[k]); });
+    $('themeBtn').textContent = name === 'dark' ? '◐ LIGHT' : '◑ DARK';
+    document.querySelectorAll('[data-wc]').forEach(function (el) { if (el.getAttribute('data-wc') === 'fg') el.style.color = T.fg; });
+    redraw();
+  }
+  $('themeBtn').addEventListener('click', function () { applyTheme(app.state.theme === 'dark' ? 'light' : 'dark'); });
+
+  renderServices(); renderTerm(); renderProcess();
+  try { startScene($('cv'), app); } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
